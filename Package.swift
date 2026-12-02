@@ -30,7 +30,7 @@ let package = Package(
     ],
     dependencies: [
         .package(
-            url: "https://github.com/rule-codes/darwin-standard",
+            url: "https://github.com/rule-codes/apple-darwin",
             branch: "main",
             traits: [.trait(name: "Loader", condition: .when(traits: ["Loader"]))]
         ),
@@ -65,8 +65,8 @@ let package = Package(
         .target(
             name: "Darwin Kernel",
             dependencies: [
-                .product(name: "Darwin Kernel Standard", package: "darwin-standard"),
-                .product(name: "Darwin Kernel Event Standard", package: "darwin-standard"),
+                .product(name: "Darwin Kernel Standard", package: "apple-darwin"),
+                .product(name: "Darwin Kernel Event Standard", package: "apple-darwin"),
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
                 .product(name: "Memory", package: "memory"),
@@ -82,14 +82,14 @@ let package = Package(
         .target(
             name: "Darwin Loader",
             dependencies: [
-                .product(name: "Darwin Loader Standard", package: "darwin-standard"),
+                .product(name: "Darwin Loader Standard", package: "apple-darwin"),
                 .product(name: "POSIX Loader", package: "posix"),
             ]
         ),
         .target(
             name: "Darwin System",
             dependencies: [
-                .product(name: "Darwin Kernel System Standard", package: "darwin-standard")
+                .product(name: "Darwin Kernel System Standard", package: "apple-darwin")
             ]
         ),
 
