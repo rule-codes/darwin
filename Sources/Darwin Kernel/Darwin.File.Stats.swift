@@ -1,7 +1,7 @@
 #if canImport(Darwin)
 
     public import Darwin_Kernel_Standard
-    public import ISO_9945_Core
+    public import ISO_9945
 
     extension Darwin.File.Stats {
 
