@@ -1,6 +1,6 @@
 # darwin
 
-Use this package when you write code for Apple platforms against the kernel and want the POSIX layer from swift-posix plus what only Darwin has, such as kqueue, full and barrier fsync, and `arc4random`. Start from `Kernel`, which is `POSIX.Kernel` with the Darwin additions, and from `Darwin` for Darwin-only types. If the same code must also run on Linux or Windows, use swift-kernel. For Linux only, use swift-linux. The raw Darwin declarations themselves live in swift-darwin-standard.
+Use this package when you write code for Apple platforms against the kernel and want the POSIX layer from swift-posix plus what only Darwin has, such as kqueue, full and barrier fsync, and `arc4random`. Start from `POSIX.Kernel`, which this package extends with the Darwin additions, and from `Darwin` for Darwin-only types; kqueue is `Darwin.Kernel.Event.Queue`. The one product is `Darwin Kernel`; it also re-exports the loader (dyld and dlopen) and the system information of swift-darwin-standard. If the same code must also run on Linux or Windows, use swift-kernel. For Linux only, use swift-linux. The raw Darwin declarations themselves live in swift-darwin-standard.
 
 ## Laws
 
