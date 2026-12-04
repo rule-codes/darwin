@@ -12,18 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(
-            name: "Darwin Kernel",
-            targets: ["Darwin Kernel"]
-        ),
-        .library(
-            name: "Darwin Loader",
-            targets: ["Darwin Loader"]
-        ),
-        .library(
-            name: "Darwin System",
-            targets: ["Darwin System"]
-        ),
+        .library(name: "Darwin Kernel", targets: ["Darwin Kernel"])
     ],
     traits: [
         .trait(name: "Loader", description: "Dynamic library loader (dyld/dlopen)")
@@ -67,6 +56,8 @@ let package = Package(
             dependencies: [
                 .product(name: "Darwin Kernel Standard", package: "apple-darwin"),
                 .product(name: "Darwin Kernel Event Standard", package: "apple-darwin"),
+                .product(name: "Darwin Kernel System Standard", package: "apple-darwin"),
+                .product(name: "Darwin Loader Standard", package: "apple-darwin"),
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
                 .product(name: "Memory", package: "memory"),
@@ -74,22 +65,10 @@ let package = Package(
                 .product(name: "Path", package: "path"),
 
                 .product(name: "POSIX Kernel", package: "posix"),
+                .product(name: "POSIX Loader", package: "posix"),
                 .product(name: "ISO 9945 Kernel", package: "iso-9945"),
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
-            ]
-        ),
-        .target(
-            name: "Darwin Loader",
-            dependencies: [
-                .product(name: "Darwin Loader Standard", package: "apple-darwin"),
-                .product(name: "POSIX Loader", package: "posix"),
-            ]
-        ),
-        .target(
-            name: "Darwin System",
-            dependencies: [
-                .product(name: "Darwin Kernel System Standard", package: "apple-darwin")
             ]
         ),
 

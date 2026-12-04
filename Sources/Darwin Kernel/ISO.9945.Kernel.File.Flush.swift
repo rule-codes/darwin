@@ -1,6 +1,6 @@
-public import ISO_9945_Kernel_File
-
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+
+    public import ISO_9945_Kernel_File
 
     extension ISO.`9945`.Kernel.File.Flush {
 

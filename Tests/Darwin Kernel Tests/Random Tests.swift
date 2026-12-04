@@ -5,7 +5,7 @@
     @testable import Darwin_Kernel
 
     extension Random {
-        @Suite struct Tests {
+        @Suite struct Test {
             @Suite struct Unit {
                 @Test func `fill writes random bytes into buffer`() throws {
                     var bytes = [UInt8](repeating: 0, count: 32)
