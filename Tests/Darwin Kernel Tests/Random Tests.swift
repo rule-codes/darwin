@@ -9,7 +9,7 @@
             @Suite struct Unit {
                 @Test func `fill writes random bytes into buffer`() throws {
                     var bytes = [UInt8](repeating: 0, count: 32)
-                    try unsafe bytes.withUnsafeMutableBytes { buffer in
+                    try bytes.withUnsafeMutableBytes { buffer in
                         try unsafe Random.fill(buffer)
                     }
 
@@ -19,7 +19,7 @@
 
                 @Test func `fill handles single byte`() throws {
                     var bytes = [UInt8](repeating: 0, count: 1)
-                    try unsafe bytes.withUnsafeMutableBytes { buffer in
+                    try bytes.withUnsafeMutableBytes { buffer in
                         try unsafe Random.fill(buffer)
                     }
 
@@ -27,7 +27,7 @@
 
                 @Test func `fill handles large buffer`() throws {
                     var bytes = [UInt8](repeating: 0, count: 4096)
-                    try unsafe bytes.withUnsafeMutableBytes { buffer in
+                    try bytes.withUnsafeMutableBytes { buffer in
                         try unsafe Random.fill(buffer)
                     }
 
@@ -39,10 +39,10 @@
                     var first = [UInt8](repeating: 0, count: 32)
                     var second = [UInt8](repeating: 0, count: 32)
 
-                    try unsafe first.withUnsafeMutableBytes { buffer in
+                    try first.withUnsafeMutableBytes { buffer in
                         try unsafe Random.fill(buffer)
                     }
-                    try unsafe second.withUnsafeMutableBytes { buffer in
+                    try second.withUnsafeMutableBytes { buffer in
                         try unsafe Random.fill(buffer)
                     }
 
@@ -53,7 +53,7 @@
             @Suite struct `Edge Case` {
                 @Test func `fill with empty buffer does not crash`() throws {
                     var bytes = [UInt8]()
-                    try unsafe bytes.withUnsafeMutableBytes { buffer in
+                    try bytes.withUnsafeMutableBytes { buffer in
                         try unsafe Random.fill(buffer)
                     }
                 }

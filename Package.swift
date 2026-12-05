@@ -54,10 +54,10 @@ let package = Package(
         .target(
             name: "Darwin Kernel",
             dependencies: [
-                .product(name: "Darwin Kernel Standard", package: "apple-darwin"),
-                .product(name: "Darwin Kernel Event Standard", package: "apple-darwin"),
-                .product(name: "Darwin Kernel System Standard", package: "apple-darwin"),
-                .product(name: "Darwin Loader Standard", package: "apple-darwin"),
+                .product(name: "Apple Darwin Kernel", package: "apple-darwin"),
+                .product(name: "Apple Darwin Kernel Event", package: "apple-darwin"),
+                .product(name: "Apple Darwin Kernel System", package: "apple-darwin"),
+                .product(name: "Apple Darwin Loader", package: "apple-darwin"),
                 .product(name: "Clock", package: "clock"),
                 .product(name: "Error", package: "error"),
                 .product(name: "Memory", package: "memory"),

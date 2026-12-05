@@ -1,6 +1,6 @@
 #if canImport(Darwin)
 
-    public import Darwin_Kernel_Standard
+    public import Apple_Darwin_Kernel
     public import ISO_9945
 
     extension Darwin.File.Stats {
@@ -8,7 +8,7 @@
         public static func get(
             descriptor: borrowing ISO.`9945`.Kernel.Descriptor
         ) throws(Error) -> Self {
-            try Darwin_Kernel_Standard::Darwin.File.Stats.get(descriptor)
+            try Apple_Darwin_Kernel::Darwin.File.Stats.get(descriptor)
         }
     }
 
