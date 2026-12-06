@@ -46,7 +46,7 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/posix",
             branch: "main",
-            traits: [.trait(name: "Loader", condition: .when(traits: ["Loader"]))]
+            traits: [.trait(name: "LoaderVocabulary", condition: .when(traits: ["Loader"]))]
         ),
         .package(url: "https://github.com/rule-codes/iso-9945", branch: "main"),
     ],
@@ -64,9 +64,24 @@ let package = Package(
                 .product(name: "Random", package: "random"),
                 .product(name: "Path", package: "path"),
 
-                .product(name: "POSIX Kernel", package: "posix"),
+                .product(name: "POSIX", package: "posix"),
+                .product(name: "POSIX Kernel Descriptor", package: "posix"),
+                .product(name: "POSIX Kernel Directory", package: "posix"),
+                .product(name: "POSIX Kernel Environment", package: "posix"),
+                .product(name: "POSIX Kernel File", package: "posix"),
+                .product(name: "POSIX Kernel Identity", package: "posix"),
+                .product(name: "POSIX Kernel Lock", package: "posix"),
+                .product(name: "POSIX Kernel Memory", package: "posix"),
+                .product(name: "POSIX Kernel Poll", package: "posix"),
+                .product(name: "POSIX Kernel Process", package: "posix"),
+                .product(name: "POSIX Kernel Signal", package: "posix"),
+                .product(name: "POSIX Kernel Socket", package: "posix"),
+                .product(name: "POSIX Kernel System", package: "posix"),
+                .product(name: "POSIX Kernel Terminal", package: "posix"),
+                .product(name: "POSIX Kernel Thread", package: "posix"),
                 .product(name: "POSIX Loader", package: "posix"),
                 .product(name: "ISO 9945 Kernel", package: "iso-9945"),
+                .product(name: "ISO 9945 Kernel Clock", package: "iso-9945"),
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
             ]
