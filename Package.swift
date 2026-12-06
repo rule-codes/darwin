@@ -80,7 +80,6 @@ let package = Package(
                 .product(name: "POSIX Kernel Terminal", package: "posix"),
                 .product(name: "POSIX Kernel Thread", package: "posix"),
                 .product(name: "POSIX Loader", package: "posix"),
-                .product(name: "ISO 9945 Kernel", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel Clock", package: "iso-9945"),
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
