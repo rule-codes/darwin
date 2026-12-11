@@ -9,9 +9,9 @@
             @Suite struct Unit {
                 @Test func `fill writes random bytes into buffer`() throws {
                     var bytes = [UInt8](repeating: 0, count: 32)
-                    try bytes.withUnsafeMutableBytes { buffer in
-                        try unsafe Random.fill(buffer)
-                    }
+                    var bytesSpan = bytes.mutableSpan
+                    var bytesRaw = bytesSpan.mutableBytes
+                    try Random.fill(&bytesRaw)
 
                     let nonZeroCount = bytes.filter { $0 != 0 }.count
                     #expect(nonZeroCount > 0, "32 random bytes should not all be zero")
@@ -19,17 +19,17 @@
 
                 @Test func `fill handles single byte`() throws {
                     var bytes = [UInt8](repeating: 0, count: 1)
-                    try bytes.withUnsafeMutableBytes { buffer in
-                        try unsafe Random.fill(buffer)
-                    }
+                    var bytesSpan = bytes.mutableSpan
+                    var bytesRaw = bytesSpan.mutableBytes
+                    try Random.fill(&bytesRaw)
 
                 }
 
                 @Test func `fill handles large buffer`() throws {
                     var bytes = [UInt8](repeating: 0, count: 4096)
-                    try bytes.withUnsafeMutableBytes { buffer in
-                        try unsafe Random.fill(buffer)
-                    }
+                    var bytesSpan = bytes.mutableSpan
+                    var bytesRaw = bytesSpan.mutableBytes
+                    try Random.fill(&bytesRaw)
 
                     let nonZeroCount = bytes.filter { $0 != 0 }.count
                     #expect(nonZeroCount > 0, "4096 random bytes should not all be zero")
@@ -39,12 +39,12 @@
                     var first = [UInt8](repeating: 0, count: 32)
                     var second = [UInt8](repeating: 0, count: 32)
 
-                    try first.withUnsafeMutableBytes { buffer in
-                        try unsafe Random.fill(buffer)
-                    }
-                    try second.withUnsafeMutableBytes { buffer in
-                        try unsafe Random.fill(buffer)
-                    }
+                    var firstSpan = first.mutableSpan
+                    var firstRaw = firstSpan.mutableBytes
+                    try Random.fill(&firstRaw)
+                    var secondSpan = second.mutableSpan
+                    var secondRaw = secondSpan.mutableBytes
+                    try Random.fill(&secondRaw)
 
                     #expect(first != second, "Two 32-byte fills should differ")
                 }
@@ -53,9 +53,9 @@
             @Suite struct `Edge Case` {
                 @Test func `fill with empty buffer does not crash`() throws {
                     var bytes = [UInt8]()
-                    try bytes.withUnsafeMutableBytes { buffer in
-                        try unsafe Random.fill(buffer)
-                    }
+                    var bytesSpan = bytes.mutableSpan
+                    var bytesRaw = bytesSpan.mutableBytes
+                    try Random.fill(&bytesRaw)
                 }
             }
         }

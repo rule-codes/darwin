@@ -3,9 +3,11 @@
     extension Random {
 
         public static func fill(
-            _ buffer: UnsafeMutableRawBufferPointer
+            _ bytes: inout MutableRawSpan
         ) throws(Error) {
-            try unsafe Darwin.Kernel.Random.arc4random(buffer)
+            try bytes.withUnsafeMutableBytes { (buffer: UnsafeMutableRawBufferPointer) throws(Error) in
+                try unsafe Darwin.Kernel.Random.arc4random(buffer)
+            }
         }
     }
 
