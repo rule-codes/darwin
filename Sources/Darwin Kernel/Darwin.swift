@@ -1,4 +1,4 @@
-public typealias Darwin = Apple_Darwin_Kernel::Darwin
+public typealias Darwin = Apple.Darwin
 
 extension Darwin {
 
