@@ -6,7 +6,7 @@
             _ bytes: inout MutableRawSpan
         ) throws(Error) {
             try bytes.withUnsafeMutableBytes { (buffer: UnsafeMutableRawBufferPointer) throws(Error) in
-                try unsafe Darwin.Kernel.Random.arc4random(buffer)
+                try unsafe Apple.Darwin.Kernel.Random.arc4random(buffer)
             }
         }
     }
