@@ -1,9 +1,35 @@
 # darwin
 
-Use this package when you write code for Apple platforms against the kernel and want the POSIX layer from posix plus what only Darwin has, such as kqueue, full and barrier fsync, and `arc4random`. Start from `POSIX.Kernel`, which this package extends with the Darwin additions, and from `Darwin` for Darwin-only types; kqueue is `Darwin.Kernel.Event.Queue`. The one product is `Darwin Kernel`; it also re-exports the loader (dyld and dlopen) and the system information of darwin. If the same code must also run on Linux or Windows, use kernel. For Linux only, use linux. The raw Darwin declarations themselves live in darwin.
+Use this package when you write code for Apple platforms against the kernel and want the POSIX layer from posix plus what only Darwin has, such as kqueue, full and barrier fsync, and arc4random.
 
-## Laws
+Class: composition.
 
-- `` ISO.`9945`.Kernel.File.Flush.full(_:) `` does a full fsync. `` ISO.`9945`.Kernel.File.Flush.data(_:) `` does the same barrier fsync as `` ISO.`9945`.Kernel.File.Flush.barrier(_:) ``. Neither does a full fsync.
-- All three flushes retry by themselves when the call is interrupted by a signal, so an interruption never reaches the caller.
-- `Random.fill(_:)` fills the buffer from `arc4random`. An empty buffer is allowed and does nothing.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/darwin", branch: "main")`
+- `.product(name: "Darwin Kernel", package: "darwin")`
+
+## Products
+
+- `Darwin Kernel` (library)
+
+## Traits
+
+- `Loader`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Darwin_Kernel
+
+- `Apple.Darwin.Random` (typealias)
+- `Darwin` (typealias)
