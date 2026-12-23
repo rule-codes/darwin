@@ -7,7 +7,7 @@
 
         public static func get(
             descriptor: borrowing ISO.`9945`.Kernel.Descriptor
-        ) throws(Error) -> Self {
+        ) throws(ISO.`9945`.Kernel.File.Stats.Error) -> Self {
             try Apple.Darwin.File.Stats.get(descriptor)
         }
     }
