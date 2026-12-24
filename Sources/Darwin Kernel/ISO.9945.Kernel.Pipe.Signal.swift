@@ -1,9 +1,9 @@
 #if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 
     internal import Darwin
-    public import Error
+    internal import Error
     @_spi(Syscall) public import ISO_9945
-    public import ISO_9945_Kernel_File
+    internal import ISO_9945_Kernel_File
 
     extension ISO.`9945`.Kernel.Pipe {
 
