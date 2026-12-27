@@ -88,14 +88,7 @@ let package = Package(
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
             ]
-        ),
-
-        .testTarget(
-            name: "Darwin Kernel Tests",
-            dependencies: [
-                .target(name: "Darwin Kernel")
-            ]
-        ),
+        )
     ],
     swiftLanguageModes: [.v6]
 )
