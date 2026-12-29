@@ -51,7 +51,7 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/iso-9945",
             branch: "main",
-            traits: ["File", "Clock"]
+            traits: ["Clock"]
         ),
     ],
     targets: [
@@ -86,7 +86,6 @@ let package = Package(
                 .product(name: "POSIX Loader", package: "posix"),
                 .product(name: "ISO 9945 Kernel Clock", package: "iso-9945"),
                 .product(name: "ISO 9945", package: "iso-9945"),
-                .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
             ]
         )
     ],
